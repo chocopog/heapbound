@@ -1,0 +1,6 @@
+[
+  {"in": "get up 3 get\n", "out": "5\n8\n"},
+  {"in": "up 9 get down 2 get\n", "out": "10\n8\n"},
+  {"in": "down 7 get up 1 get\n", "out": "0\n1\n"},
+  {"in": "up 5 get down 10 get\n", "out": "10\n0\n"}
+]

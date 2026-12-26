@@ -1,0 +1,12 @@
+#include <stack>
+#include <string>
+using namespace std;
+
+bool balanced(const string& text) {
+    stack<char> s;
+    for (char c : text) {
+        if (c == '(') s.push(c);
+        else s.pop();
+    }
+    return true;
+}

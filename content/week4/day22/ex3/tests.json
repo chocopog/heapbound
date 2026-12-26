@@ -1,0 +1,6 @@
+[
+  {"in": "aabcb\n", "out": "3\n"},
+  {"in": "abc\n", "out": "0\n"},
+  {"in": "zzyy\n", "out": "-1\n"},
+  {"in": "q\n", "out": "0\n"}
+]

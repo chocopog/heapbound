@@ -1,0 +1,6 @@
+[
+  {"in": "draw paint undo\n", "out": "1\n"},
+  {"in": "undo undo draw\n", "out": "1\n"},
+  {"in": "a b undo undo undo\n", "out": "0\n"},
+  {"in": "a b c\n", "out": "3\n"}
+]

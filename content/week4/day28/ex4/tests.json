@@ -1,0 +1,6 @@
+[
+  {"in": "a b a c b a d\n", "out": "a b c\n"},
+  {"in": "z y\n", "out": "y z\n"},
+  {"in": "q q q\n", "out": "q\n"},
+  {"in": "d c b a\n", "out": "a b c\n"}
+]

@@ -1,0 +1,7 @@
+[
+  {"in": "ace\nabcde\n", "out": "true\n"},
+  {"in": "aec\nabcde\n", "out": "false\n"},
+  {"in": "\nabc\n", "out": "true\n"},
+  {"in": "aa\na\n", "out": "false\n"},
+  {"in": "abc\nabc\n", "out": "true\n"}
+]

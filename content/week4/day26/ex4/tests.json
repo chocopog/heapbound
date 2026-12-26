@@ -1,0 +1,8 @@
+[
+  {"in": "([])\n", "out": "true\n"},
+  {"in": "([)]\n", "out": "false\n"},
+  {"in": "{\n", "out": "false\n"},
+  {"in": "]\n", "out": "false\n"},
+  {"in": "()[]{}\n", "out": "true\n"},
+  {"in": "\n", "out": "true\n"}
+]

@@ -1,0 +1,6 @@
+[
+  {"in": "push 4 push 9 largest pop largest top\n", "out": "9\n4\n4\n"},
+  {"in": "push 5 push 5 pop largest\n", "out": "5\n"},
+  {"in": "push -3 push -7 largest top\n", "out": "-3\n-7\n"},
+  {"in": "push 1 push 8 push 3 largest pop largest pop largest\n", "out": "8\n8\n1\n"}
+]

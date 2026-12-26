@@ -1,0 +1,7 @@
+[
+  {"in": "3[ab]\n", "out": "ababab\n"},
+  {"in": "2[a2[b]]\n", "out": "abbabb\n"},
+  {"in": "xyz\n", "out": "xyz\n"},
+  {"in": "2[a]b3[c]\n", "out": "aabccc\n"},
+  {"in": "10[z]\n", "out": "zzzzzzzzzz\n"}
+]

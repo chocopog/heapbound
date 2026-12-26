@@ -1,0 +1,7 @@
+[
+  {"in": "2024\n", "out": "true\n"},
+  {"in": "2023\n", "out": "false\n"},
+  {"in": "1900\n", "out": "false\n"},
+  {"in": "2000\n", "out": "true\n"},
+  {"in": "2100\n", "out": "false\n"}
+]

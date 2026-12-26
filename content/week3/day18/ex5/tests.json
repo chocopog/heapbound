@@ -1,0 +1,6 @@
+[
+  {"in": "4 8 15\n", "out": "4 -> 8 -> 15 -> nullptr\ndestroyed\n"},
+  {"in": "7\n", "out": "7 -> nullptr\ndestroyed\n"},
+  {"in": "\n", "out": "nullptr\ndestroyed\n"},
+  {"in": "1 1 2 1\n", "out": "1 -> 1 -> 2 -> 1 -> nullptr\ndestroyed\n"}
+]

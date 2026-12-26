@@ -1,0 +1,5 @@
+[
+  {"in": "adult child\n", "out": "12\n6\n"},
+  {"in": "group 4\n", "out": "40\n"},
+  {"in": "child group 10 adult\n", "out": "6\n100\n12\n"}
+]

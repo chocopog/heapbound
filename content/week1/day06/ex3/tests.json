@@ -1,0 +1,6 @@
+[
+  {"in": "banana\n", "out": "3\n"},
+  {"in": "rhythm\n", "out": "0\n"},
+  {"in": "aeiou\n", "out": "5\n"},
+  {"in": "queue up\n", "out": "5\n"}
+]

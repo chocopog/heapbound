@@ -1,0 +1,6 @@
+[
+  {"in": "listen\nsilent\n", "out": "true\n"},
+  {"in": "aab\nabb\n", "out": "false\n"},
+  {"in": "abc\nab\n", "out": "false\n"},
+  {"in": "x\nx\n", "out": "true\n"}
+]

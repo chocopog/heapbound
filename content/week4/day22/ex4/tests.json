@@ -1,0 +1,6 @@
+[
+  {"in": "book\nkoob\n", "out": "true\n"},
+  {"in": "book\nbok\n", "out": "false\n"},
+  {"in": "a\nb\n", "out": "false\n"},
+  {"in": "aab\nbaaa\n", "out": "true\n"}
+]

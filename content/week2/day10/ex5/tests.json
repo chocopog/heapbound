@@ -1,0 +1,7 @@
+[
+  {"in": "keyboard\n", "out": "k6d\n"},
+  {"in": "tree\n", "out": "tree\n"},
+  {"in": "apple\n", "out": "a3e\n"},
+  {"in": "internationalization\n", "out": "i18n\n"},
+  {"in": "a\n", "out": "a\n"}
+]

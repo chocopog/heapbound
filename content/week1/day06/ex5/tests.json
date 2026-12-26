@@ -1,0 +1,7 @@
+[
+  {"in": "aaabbca\n", "out": "abca\n"},
+  {"in": "abc\n", "out": "abc\n"},
+  {"in": "zzzz\n", "out": "z\n"},
+  {"in": "\n", "out": "\n"},
+  {"in": "aabbaa\n", "out": "aba\n"}
+]

@@ -1,0 +1,6 @@
+[
+  {"in": "AABABBA\n1\n", "out": "4\n"},
+  {"in": "ABAB\n2\n", "out": "4\n"},
+  {"in": "ABC\n0\n", "out": "1\n"},
+  {"in": "AAAA\n1\n", "out": "4\n"}
+]

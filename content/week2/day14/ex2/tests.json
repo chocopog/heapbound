@@ -1,0 +1,6 @@
+[
+  {"in": "we  write code\n", "out": "code write we\n"},
+  {"in": "one\n", "out": "one\n"},
+  {"in": "a b c\n", "out": "c b a\n"},
+  {"in": "  lead and trail \n", "out": "trail and lead\n"}
+]

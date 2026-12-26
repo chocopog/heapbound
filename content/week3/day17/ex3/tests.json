@@ -1,0 +1,7 @@
+[
+  {"in": "5 8 2 8\n8\n", "out": "index 1\n"},
+  {"in": "5 8 2\n5\n", "out": "index 0\n"},
+  {"in": "5 8 2\n2\n", "out": "index 2\n"},
+  {"in": "5 8 2\n7\n", "out": "nullptr\n"},
+  {"in": "\n3\n", "out": "nullptr\n"}
+]

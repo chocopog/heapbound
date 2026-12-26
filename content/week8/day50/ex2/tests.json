@@ -1,0 +1,7 @@
+[
+  {"in": "abca\n", "out": "true\n"},
+  {"in": "abc\n", "out": "false\n"},
+  {"in": "level\n", "out": "true\n"},
+  {"in": "deeee\n", "out": "true\n"},
+  {"in": "abcdea\n", "out": "false\n"}
+]

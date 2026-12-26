@@ -1,0 +1,6 @@
+[
+  {"in": "push 4 push 9 pop front empty\n", "out": "4\n9\nfalse\n"},
+  {"in": "push 1 pop empty\n", "out": "1\ntrue\n"},
+  {"in": "push 1 push 2 pop push 3 pop pop empty\n", "out": "1\n2\n3\ntrue\n"},
+  {"in": "empty\n", "out": "true\n"}
+]

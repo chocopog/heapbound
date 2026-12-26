@@ -1,0 +1,7 @@
+[
+  {"in": "abc\nxxcabyy\n", "out": "true\n"},
+  {"in": "abc\nabxc\n", "out": "false\n"},
+  {"in": "aab\nabab\n", "out": "true\n"},
+  {"in": "long\nab\n", "out": "false\n"},
+  {"in": "a\na\n", "out": "true\n"}
+]

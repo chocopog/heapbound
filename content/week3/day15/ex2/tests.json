@@ -1,0 +1,6 @@
+[
+  {"in": "add 5 take 3 count\n", "out": "true\n2\n"},
+  {"in": "count take 1 count\n", "out": "0\nfalse\n0\n"},
+  {"in": "add 4 take 4 count take 1\n", "out": "true\n0\nfalse\n"},
+  {"in": "add 2 take 9 add 1 count\n", "out": "false\n3\n"}
+]

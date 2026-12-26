@@ -1,0 +1,6 @@
+[
+  {"in": "hello\nhe\n", "out": "true\n"},
+  {"in": "hello\nlo\n", "out": "true\n"},
+  {"in": "hello\nxy\n", "out": "false\n"},
+  {"in": "abc\nabcd\n", "out": "false\n"}
+]

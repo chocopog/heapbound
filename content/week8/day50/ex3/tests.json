@@ -1,0 +1,6 @@
+[
+  {"in": "10 3 8 9 4\n", "out": "gold 5 bronze silver 4\n"},
+  {"in": "1\n", "out": "gold\n"},
+  {"in": "1 2\n", "out": "silver gold\n"},
+  {"in": "5 4 3 2 1\n", "out": "gold silver bronze 4 5\n"}
+]

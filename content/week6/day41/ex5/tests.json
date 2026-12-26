@@ -1,0 +1,7 @@
+[
+  {"in": "5 1 9 3\n9\n", "out": "true\n"},
+  {"in": "5 1 9 3\n10\n", "out": "false\n"},
+  {"in": "2 2\n6\n", "out": "false\n"},
+  {"in": "-1 0 1\n0\n", "out": "true\n"},
+  {"in": "4 4 4\n12\n", "out": "true\n"}
+]

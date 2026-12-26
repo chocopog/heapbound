@@ -1,0 +1,7 @@
+[
+  {"in": "flower flow flight\n", "out": "fl\n"},
+  {"in": "dog car\n", "out": "\n"},
+  {"in": "same same\n", "out": "same\n"},
+  {"in": "solo\n", "out": "solo\n"},
+  {"in": "ab abc a\n", "out": "a\n"}
+]

@@ -1,0 +1,6 @@
+[
+  {"in": "pack my box with five dozen liquor jugs\n", "out": "true\n"},
+  {"in": "hello world\n", "out": "false\n"},
+  {"in": "abcdefghijklmnopqrstuvwxyz\n", "out": "true\n"},
+  {"in": "abcdefghijklmnopqrstuvwxy1\n", "out": "false\n"}
+]

@@ -1,0 +1,7 @@
+[
+  {"in": "WBBWWBBWBW\n7\n", "out": "3\n"},
+  {"in": "WBWBBBW\n2\n", "out": "0\n"},
+  {"in": "WWW\n3\n", "out": "3\n"},
+  {"in": "B\n1\n", "out": "0\n"},
+  {"in": "BWBWB\n3\n", "out": "1\n"}
+]

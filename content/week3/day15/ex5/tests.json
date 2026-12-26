@@ -1,0 +1,6 @@
+[
+  {"in": "add rope 2 use rope 1 count rope\n", "out": "true\n1\n"},
+  {"in": "count torch use torch 1 count torch\n", "out": "0\nfalse\n0\n"},
+  {"in": "add apple 2 add rope 1 add apple 3 count apple count rope\n", "out": "5\n1\n"},
+  {"in": "add key 1 use key 2 count key use key 1 count key use key 1\n", "out": "false\n1\ntrue\n0\nfalse\n"}
+]

@@ -1,0 +1,6 @@
+[
+  {"in": "egg\nadd\n", "out": "true\n"},
+  {"in": "foo\nbar\n", "out": "false\n"},
+  {"in": "ab\ncc\n", "out": "false\n"},
+  {"in": "paper\ntitle\n", "out": "true\n"}
+]

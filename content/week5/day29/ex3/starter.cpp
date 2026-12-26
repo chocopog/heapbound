@@ -1,0 +1,16 @@
+#include <queue>
+#include <vector>
+using namespace std;
+
+int hungry(const vector<int>& students, const vector<int>& pile) {
+    queue<int> line;
+    for (int s : students) line.push(s);
+    size_t next = 0;   // the sandwich on top
+    size_t refused = 0;  // students in a row who said no
+    while (!line.empty() && refused < line.size()) {
+        // TODO: the front student eats, or goes to the back
+        (void)pile, (void)next;  // delete this line
+        refused++;
+    }
+    return line.size();
+}

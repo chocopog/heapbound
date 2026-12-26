@@ -1,0 +1,5 @@
+[
+  {"in": "1\n", "out": "inside 1\nat the end 0\n"},
+  {"in": "3\n", "out": "inside 1\ninside 2\ninside 3\nat the end 0\n"},
+  {"in": "0\n", "out": "at the end 0\n"}
+]

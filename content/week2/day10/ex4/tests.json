@@ -1,0 +1,6 @@
+[
+  {"in": "the quick brown fox\n", "out": "quick\n"},
+  {"in": "a bb cc\n", "out": "bb\n"},
+  {"in": "single\n", "out": "single\n"},
+  {"in": "  spaces   around \n", "out": "spaces\n"}
+]

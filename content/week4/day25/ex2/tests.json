@@ -1,0 +1,6 @@
+[
+  {"in": "tea ate tan\n", "out": "2\n"},
+  {"in": "ab ba abc\n", "out": "2\n"},
+  {"in": "x y z\n", "out": "3\n"},
+  {"in": "aab aba baa\n", "out": "1\n"}
+]

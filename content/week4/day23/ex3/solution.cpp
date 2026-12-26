@@ -1,0 +1,12 @@
+#include <unordered_map>
+#include <vector>
+using namespace std;
+
+bool nearRepeat(const vector<int>& nums, int k) {
+    unordered_map<int, int> last;
+    for (int i = 0; i < (int)nums.size(); i++) {
+        if (last.count(nums[i]) && i - last[nums[i]] <= k) return true;
+        last[nums[i]] = i;
+    }
+    return false;
+}

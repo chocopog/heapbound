@@ -1,0 +1,7 @@
+[
+  {"in": "III\n", "out": "3\n"},
+  {"in": "IV\n", "out": "4\n"},
+  {"in": "LVIII\n", "out": "58\n"},
+  {"in": "MCMXCIV\n", "out": "1994\n"},
+  {"in": "XC\n", "out": "90\n"}
+]

@@ -1,0 +1,6 @@
+[
+  {"in": "[note]\n", "out": "note\n"},
+  {"in": "ab\n", "out": "\n"},
+  {"in": "abc\n", "out": "b\n"},
+  {"in": "\"quoted text\"\n", "out": "quoted text\n"}
+]

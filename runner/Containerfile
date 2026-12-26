@@ -1,0 +1,5 @@
+FROM docker.io/library/gcc:15
+COPY server.py /srv/server.py
+# The server is root *inside* the container only (rootless Podman maps that to
+# your normal user). Submitted code always runs as an unprivileged "slot" user.
+CMD ["python3", "-I", "/srv/server.py"]

@@ -1,0 +1,5 @@
+[
+  {"in": "equip 7 attack drop attack\n", "out": "7\ndropped 7\n1\n"},
+  {"in": "attack drop\n", "out": "1\ndropped nothing\n"},
+  {"in": "equip 3 equip 9 attack drop drop\n", "out": "9\ndropped 9\ndropped nothing\n"}
+]

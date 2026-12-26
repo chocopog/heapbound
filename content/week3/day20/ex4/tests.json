@@ -1,0 +1,6 @@
+[
+  {"in": "hourly Mia 20 38 salaried Bo 36000\n", "out": "Mia 760\nBo 3000\n"},
+  {"in": "hourly Ada 10 45\n", "out": "Ada 500\n"},
+  {"in": "hourly Lin 15 40 hourly Sam 15 41\n", "out": "Lin 600\nSam 630\n"},
+  {"in": "salaried Kim 50000 hourly Zoe 9 0\n", "out": "Kim 4166\nZoe 0\n"}
+]

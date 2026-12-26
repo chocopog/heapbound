@@ -1,0 +1,6 @@
+[
+  {"in": "2 savings 1000 10 checking 50\n", "out": "1210\n40\n"},
+  {"in": "1 checking 100 checking 99\n", "out": "100\n94\n"},
+  {"in": "0 savings 70 5\n", "out": "70\n"},
+  {"in": "3 checking 4 savings 100 0\n", "out": "-11\n100\n"}
+]

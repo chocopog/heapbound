@@ -1,0 +1,6 @@
+[
+  {"in": "abc\nxy\n", "out": "axbyc\n"},
+  {"in": "a\nxyz\n", "out": "axyz\n"},
+  {"in": "\nhi\n", "out": "hi\n"},
+  {"in": "abc\nabc\n", "out": "aabbcc\n"}
+]

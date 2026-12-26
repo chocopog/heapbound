@@ -1,0 +1,5 @@
+[
+  {"in": "1 2 3\n", "out": "original: 1 2 3\nbuilt: 100 2 3\nassigned: 200 2 3\n"},
+  {"in": "5\n", "out": "original: 5\nbuilt: 100\nassigned: 200\n"},
+  {"in": "0 9\n", "out": "original: 0 9\nbuilt: 100 9\nassigned: 200 9\n"}
+]

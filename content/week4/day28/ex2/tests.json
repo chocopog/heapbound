@@ -1,0 +1,6 @@
+[
+  {"in": "ab#c\nac\n", "out": "true\n"},
+  {"in": "a##b\nb\n", "out": "true\n"},
+  {"in": "#x\nx\n", "out": "true\n"},
+  {"in": "a#\nb\n", "out": "false\n"}
+]

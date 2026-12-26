@@ -1,0 +1,6 @@
+[
+  {"in": "banana\na\n", "out": "bnn\n"},
+  {"in": "xyz\nq\n", "out": "xyz\n"},
+  {"in": "aaaa\na\n", "out": "\n"},
+  {"in": "hello world\no\n", "out": "hell wrld\n"}
+]

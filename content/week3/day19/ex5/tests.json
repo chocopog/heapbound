@@ -1,0 +1,6 @@
+[
+  {"in": "push 4 push 8 get 0 get 1 size\n", "out": "4\n8\n2\n"},
+  {"in": "size get 0\n", "out": "0\nout of range\n"},
+  {"in": "push 5 get 1 get -1 get 0\n", "out": "out of range\nout of range\n5\n"},
+  {"in": "many 1000 size get 0 get 517 get 999\n", "out": "1000\n0\n517\n999\n"}
+]

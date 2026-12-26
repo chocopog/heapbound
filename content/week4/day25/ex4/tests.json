@@ -1,0 +1,6 @@
+[
+  {"in": "ana bo ana\n5 8 4\n", "out": "ana\n"},
+  {"in": "bo ana\n3 3\n", "out": "ana\n"},
+  {"in": "zed\n0\n", "out": "zed\n"},
+  {"in": "a b b c\n5 2 2 9\n", "out": "c\n"}
+]

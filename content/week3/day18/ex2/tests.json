@@ -1,0 +1,6 @@
+[
+  {"in": "1 2 1\n", "out": "true\n"},
+  {"in": "1 2 3\n", "out": "false\n"},
+  {"in": "4\n", "out": "true\n"},
+  {"in": "5 5 6 5\n", "out": "false\n"}
+]

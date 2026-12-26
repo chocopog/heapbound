@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Heapbound launcher. Run ./heapbound help for the commands.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+
+PORT="${HEAPBOUND_PORT:-8420}"
+URL="http://127.0.0.1:$PORT"
+
+need_podman() {
+  command -v podman >/dev/null || { echo "Podman is missing. Run: sudo pacman -S --needed podman"; exit 1; }
+}
+
+build() {
+  podman build -q -t heapbound-runner runner >/dev/null
+  podman build -q -t heapbound-web web >/dev/null
+}
+
+start_runner() {
+  # No network, read-only disk, every capability dropped except the four the
+  # server needs to hand each job to its own unprivileged user.
+  podman run -d --replace --name heapbound-runner --restart on-failure \
+    --network none --read-only --cap-drop all \
+    --cap-add SETUID --cap-add SETGID --cap-add KILL --cap-add CHOWN \
+    --security-opt no-new-privileges \
+    --memory 2g --memory-swap 2g --pids-limit 400 \
+    --tmpfs /work:rw,exec,nosuid,nodev,size=512m,mode=755 \
+    -v heapbound-socket:/run/heapbound \
+    heapbound-runner >/dev/null
+}
+
+start_web() {
+  podman run -d --replace --name heapbound-web --restart on-failure \
+    --read-only --cap-drop all --security-opt no-new-privileges \
+    --memory 512m --pids-limit 200 --tz local --tmpfs /tmp \
+    -p "127.0.0.1:$PORT:8000" \
+    -v heapbound-socket:/run/heapbound \
+    -v ./content:/srv/content:ro -v ./scripts:/srv/scripts:ro \
+    -v ./tests:/srv/tests:ro -v ./data:/srv/data \
+    heapbound-web >/dev/null
+}
+
+wait_ready() {
+  for _ in $(seq 60); do
+    curl -fs "$URL/api/health" >/dev/null 2>&1 && return
+    sleep 0.25
+  done
+  echo "Heapbound did not start. Look at: ./heapbound logs"; exit 1
+}
+
+case "${1:-help}" in
+  up)
+    need_podman; mkdir -p data
+    echo "Building (the first time downloads about 1.5 GB)..."
+    build; start_runner; start_web; wait_ready
+    echo "Heapbound is running at $URL"
+    [ -n "${HEAPBOUND_NO_BROWSER:-}" ] || xdg-open "$URL" >/dev/null 2>&1 || true ;;
+  down)   podman rm -f -t 3 heapbound-web heapbound-runner >/dev/null; echo "Stopped. Your progress is safe in data/." ;;
+  logs)   podman logs --tail 50 heapbound-runner; podman logs --tail 100 heapbound-web ;;
+  check)  shift; podman exec heapbound-web python scripts/check_content.py "$@" ;;
+  test)   shift; podman exec heapbound-web python -m pytest -q -p no:cacheprovider tests "$@" ;;
+  backup)
+    mkdir -p backups
+    name="progress-$(date +%Y%m%d-%H%M%S).db"
+    podman exec heapbound-web python -c "import sqlite3; a=sqlite3.connect('data/progress.db'); b=sqlite3.connect('data/$name'); a.backup(b)"
+    mv "data/$name" backups/; echo "Saved backups/$name" ;;
+  *)
+    cat <<TEXT
+Usage: ./heapbound <command>
+  up          build, start and open the app
+  down        stop it (progress is kept)
+  logs        show recent messages from both containers
+  check [N]   compile every reference solution and test it (or only day N)
+  test        run the app's own tests
+  backup      copy your progress into backups/
+TEXT
+  ;;
+esac

@@ -1,0 +1,7 @@
+[
+  {"in": "No lemon, no melon\n", "out": "true\n"},
+  {"in": "hello\n", "out": "false\n"},
+  {"in": ".,!\n", "out": "true\n"},
+  {"in": "a1b\n", "out": "false\n"},
+  {"in": "Was it a rat I saw?\n", "out": "true\n"}
+]

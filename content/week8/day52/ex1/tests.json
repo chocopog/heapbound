@@ -1,0 +1,6 @@
+[
+  {"in": "leEeetcode\n", "out": "leetcode\n"},
+  {"in": "abBAcC\n", "out": "\n"},
+  {"in": "aa\n", "out": "aa\n"},
+  {"in": "s\n", "out": "s\n"}
+]

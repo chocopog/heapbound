@@ -1,0 +1,7 @@
+[
+  {"in": "banana\n", "out": "a\n"},
+  {"in": "zzy\n", "out": "z\n"},
+  {"in": "cba\n", "out": "a\n"},
+  {"in": "hello\n", "out": "l\n"},
+  {"in": "q\n", "out": "q\n"}
+]
