@@ -31,7 +31,7 @@ export async function exercise(state, id, mode = "learn") {
   } else {
     editor = CodeMirror(box, {
       value: info.draft ?? info.last ?? original, mode: "text/x-c++src", lineNumbers: true, indentUnit: 4,
-      smartIndent: false,  // Enter keeps the indentation of the line above
+      smartIndent: true,  // Enter indents after {, if, else and loops; typing } moves it back
       matchBrackets: true, screenReaderLabel: "Code editor",
       extraKeys: {
         "Ctrl-Enter": () => submit(), "Ctrl-/": "toggleComment",
