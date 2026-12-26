@@ -2,6 +2,8 @@
 
 A C++ course that runs on your own computer: 52 days, one hour a day, from loops through classes and memory to easy LeetCode problems. It has 248 exercises, a built-in editor, and a game around it.
 
+> **This project was made COMPLETELY by AI, to help with learning C++.** That includes the code, lessons, exercises, solutions, art and sounds. The only exceptions are the third-party editor and fonts listed under [Credits](#credits). AI can make mistakes, so if a lesson looks wrong, check it against a trusted source such as [cppreference](https://en.cppreference.com/).
+
 ## Start
 
 ```
@@ -113,4 +115,4 @@ Then run `./heapbound check`. It makes sure that each solution passes, that no s
 
 ## Credits
 
-CodeMirror 5 (MIT), and the fonts Atkinson Hyperlegible, JetBrains Mono and Pixelify Sans (SIL Open Font License). The licence texts are next to the files in `web/static/`. All art, sounds, lessons and problem texts were made for this project.
+CodeMirror 5 (MIT), and the fonts Atkinson Hyperlegible, JetBrains Mono and Pixelify Sans (SIL Open Font License). The licence texts are next to the files in `web/static/`. All art, sounds, lessons and problem texts were made by AI for this project.
