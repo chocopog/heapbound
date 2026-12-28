@@ -139,6 +139,7 @@ pre.given { max-height: 60vh; }
 .CodeMirror-focused { border-color: var(--soft); }
 .CodeMirror-gutters { background: var(--code); border-right: 1px solid var(--line); }
 .CodeMirror-linenumber { color: var(--c-note); }
+.CodeMirror-activeline-background { background: color-mix(in srgb, var(--line) 35%, transparent); }
 .CodeMirror-cursor { border-left: 2px solid var(--gold); }
 .CodeMirror-selected, .CodeMirror-focused .CodeMirror-selected, .CodeMirror-line::selection, .CodeMirror-line > span::selection { background: var(--line); }
 .cm-s-default .cm-keyword, .cm-s-default .cm-builtin { color: var(--c-word); }

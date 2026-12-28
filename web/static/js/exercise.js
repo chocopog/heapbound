@@ -2,6 +2,7 @@
 import { api, colourCode, h, KIND } from "./util.js";
 import { celebrate, complain, dialog, play, sparks } from "./fx.js";
 import { countdown, healthBar } from "./day.js";
+import { backspace, copyLines, moveLines, newline, quotes, selectNext } from "./keys.js";
 import { sprite } from "./sprites.js";
 import { refresh, show } from "./main.js";
 
@@ -31,15 +32,19 @@ export async function exercise(state, id, mode = "learn") {
   } else {
     editor = CodeMirror(box, {
       value: info.draft ?? info.last ?? original, mode: "text/x-c++src", lineNumbers: true, indentUnit: 4,
-      smartIndent: true,  // Enter indents after {, if, else and loops; typing } moves it back
-      matchBrackets: true, screenReaderLabel: "Code editor",
+      smartIndent: true,  // typing } moves it back; Enter has its own rules in keys.js
+      matchBrackets: true, styleActiveLine: true, autoCloseBrackets: { explode: "" },  // "": Enter is ours
+      screenReaderLabel: "Code editor",
       extraKeys: {
         "Ctrl-Enter": () => submit(), "Ctrl-/": "toggleComment",
-        Tab: (cm) => cm.somethingSelected() ? cm.indentSelection("add") : cm.replaceSelection("    "),
-        "Shift-Tab": "indentLess", Esc: () => submitButton.focus(),
+        Tab: (cm) => cm.somethingSelected() ? cm.indentSelection("add") : cm.execCommand("insertSoftTab"),
+        Enter: newline, Backspace: backspace, "Shift-Tab": "indentLess", Esc: () => submitButton.focus(),
+        "Alt-Up": moveLines(-1), "Alt-Down": moveLines(1), "Ctrl-D": selectNext,
+        "Shift-Alt-Up": copyLines(-1), "Shift-Alt-Down": copyLines(1),
         Insert: () => {},  // otherwise it switches to overwrite mode, where typing replaces the next letter
       },
     });
+    editor.addKeyMap(quotes);  // asked before the bracket closer
     editor.on("change", saveSoon);
     read = () => editor.getValue();
   }
