@@ -38,7 +38,8 @@ def read_exercise(folder, day):
         return path.read_text() if path.exists() else ""
     return {
         "id": f"d{day:02d}{folder.name}", "day": day, "kind": kind, "title": header["title"][0],
-        "prompt": prompt, "hints": header.get("hint", []), "explain": header.get("explain", [""])[0],
+        "prompt": prompt, "hints": header.get("hint", []),
+        "explain": read("explain.md").strip() or header.get("explain", [""])[0],
         "starter": read("starter.cpp"), "solution": read("solution.cpp"),
         "harness": read("harness.cpp"), "tests": json.loads(read("tests.json")),
     }

@@ -67,7 +67,7 @@ Lessons and exercises are plain files. A running app picks up changes as soon as
 ```
 content/week1/day05/
   lesson.md
-  ex1/  prompt.md  starter.cpp  solution.cpp  tests.json  harness.cpp
+  ex1/  prompt.md  starter.cpp  solution.cpp  explain.md  tests.json  harness.cpp
 ```
 
 `lesson.md` starts with a header. `practice` can appear several times. For a timed day, add `type: mock`, or `type: boss` plus `boss: Name`.
@@ -92,6 +92,8 @@ hint: The second hint, almost the answer.
 ---
 The task.
 ```
+
+`explain.md` is shown with the solution, and after you pass. It has no header. Say what the idea is, why it works, what it costs, and how it compares with a simpler way. Once one exercise of a day has it, `./heapbound check` wants it for the whole day.
 
 `tests.json` is a list of inputs and expected outputs: `[{"in": "1 2 3\n", "out": "3\n"}]`.
 

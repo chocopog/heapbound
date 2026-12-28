@@ -242,3 +242,11 @@ def test_leaderboard_groups_by_week(world):
     world.submit("d01ex2")
     weeks = rewards.leaderboard()
     assert [w["current"] for w in weeks] == [True, False] and weeks[0]["start"] == "2026-01-12"
+
+
+def test_solution_and_explanation_come_only_with_a_pass(world):
+    (content.ROOT / "week1" / "day01" / "ex1" / "explain.md").write_text("**Because** it works.\n")
+    missed = course.submit("d01ex1", "learn", "0")
+    assert "explain" not in missed and "solution" not in missed
+    passed = course.submit("d01ex1", "learn", "3")
+    assert passed["explain"] == "**Because** it works." and passed["solution"] == "x"

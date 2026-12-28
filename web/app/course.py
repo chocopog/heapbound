@@ -161,6 +161,8 @@ def submit(ex_id, mode, answer):
             record_miss(exercise, mode, result)
         if result["ok"]:
             result["explain"] = exercise["explain"]
+            if exercise["kind"] != "predict":  # there, the solution is the code already on screen
+                result["solution"] = exercise["solution"]
         finished = finish_day(exercise["day"]) if exercise["day"] == current_day() else False
         close_out(gained, level, exercise["day"] if finished else None)
     result["gained"] = gained

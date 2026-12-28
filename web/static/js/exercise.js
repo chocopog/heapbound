@@ -2,6 +2,7 @@
 import { api, colourCode, h, KIND } from "./util.js";
 import { celebrate, complain, dialog, play, sparks } from "./fx.js";
 import { countdown, healthBar } from "./day.js";
+import { backspace, copyLines, moveLines, newline, quotes, selectNext } from "./keys.js";
 import { sprite } from "./sprites.js";
 import { refresh, show } from "./main.js";
 
@@ -31,15 +32,19 @@ export async function exercise(state, id, mode = "learn") {
   } else {
     editor = CodeMirror(box, {
       value: info.draft ?? info.last ?? original, mode: "text/x-c++src", lineNumbers: true, indentUnit: 4,
-      smartIndent: true,  // Enter indents after {, if, else and loops; typing } moves it back
-      matchBrackets: true, screenReaderLabel: "Code editor",
+      smartIndent: true,  // typing } moves it back; Enter has its own rules in keys.js
+      matchBrackets: true, styleActiveLine: true, autoCloseBrackets: { explode: "" },  // "": Enter is ours
+      screenReaderLabel: "Code editor",
       extraKeys: {
         "Ctrl-Enter": () => submit(), "Ctrl-/": "toggleComment",
-        Tab: (cm) => cm.somethingSelected() ? cm.indentSelection("add") : cm.replaceSelection("    "),
-        "Shift-Tab": "indentLess", Esc: () => submitButton.focus(),
+        Tab: (cm) => cm.somethingSelected() ? cm.indentSelection("add") : cm.execCommand("insertSoftTab"),
+        Enter: newline, Backspace: backspace, "Shift-Tab": "indentLess", Esc: () => submitButton.focus(),
+        "Alt-Up": moveLines(-1), "Alt-Down": moveLines(1), "Ctrl-D": selectNext,
+        "Shift-Alt-Up": copyLines(-1), "Shift-Alt-Down": copyLines(1),
         Insert: () => {},  // otherwise it switches to overwrite mode, where typing replaces the next letter
       },
     });
+    editor.addKeyMap(quotes);  // asked before the bracket closer
     editor.on("change", saveSoon);
     read = () => editor.getValue();
   }
@@ -127,6 +132,12 @@ export async function exercise(state, id, mode = "learn") {
       rawBlock(test.stderr));
   }
 
+  const explanation = (result) => result.explain
+    ? colourCode(h("div", { class: "lesson explain", html: result.explain })) : "";
+  const referenceSolution = (result) => result.solution
+    ? h("details", { open: true }, h("summary", {}, "Compare with the reference solution"),
+      colourCode(h("pre", { class: "given" }, h("code", { class: "cpp" }, result.solution)))) : "";
+
   let firstBad = -1;
   function showResult(result) {
     firstBad = result.tests.findIndex((t) => !t.ok);
@@ -135,7 +146,7 @@ export async function exercise(state, id, mode = "learn") {
     results.replaceChildren(
       h("div", { class: `verdict ${result.ok ? "good" : "bad"}` }, h("strong", {}, heading),
         result.ok ? h("button", { class: "main", onclick: next }, "Next") : null),
-      result.ok && result.explain ? h("p", {}, result.explain) : "",
+      ...(result.ok ? [referenceSolution(result), explanation(result)] : []),
       ...compilerReport(result.compile), ...result.tests.map(testReport));
     results.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
@@ -158,7 +169,7 @@ export async function exercise(state, id, mode = "learn") {
         state = await refresh();
         if (path === "solution") {
           await dialog("Solution", h("p", {}, now.status === "solved" || now.revealed ? "" : "This exercise comes back blank in 3 days. Read this slowly, then close it and try to retell it."),
-            colourCode(h("pre", { class: "given" }, h("code", { class: "cpp" }, result.solution))), h("p", {}, result.explain));
+            colourCode(h("pre", { class: "given" }, h("code", { class: "cpp" }, result.solution))), explanation(result));
           await celebrate(result.gained);
           if (!now.revealed && now.status !== "solved") {   // it just became a failed exercise
             if (mode === "review") location.hash = "#/today"; else show();

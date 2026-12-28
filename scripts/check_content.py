@@ -54,8 +54,17 @@ def check_exercise(exercise):
     return problems
 
 
+def unexplained(day):
+    """Exercises without an explanation. A predict exercise may use its explain line."""
+    return [e for e in day["exercises"] if not content.exercise(e)["explain"]]
+
+
 def check_day(day):
     problems = []
+    # Explanations are being written day by day. Once a day has one, it needs them all.
+    if any(content.exercise(e)["explain"] for e in day["exercises"]
+           if content.exercise(e)["kind"] != "predict"):
+        problems += [f"{e} needs an explain.md" for e in unexplained(day)]
     words = len(re.sub(r"```.*?```", "", day["body"], flags=re.S).split())
     if words > MAX_LESSON_WORDS:
         problems.append(f"lesson has {words} words, the limit is {MAX_LESSON_WORDS}")
@@ -83,6 +92,9 @@ def main():
             failures += [(exercise["id"], p) for p in problems]
     for where, problem in failures:
         print(f"FAIL {where}: {problem}")
+    missing = {d["day"]: len(unexplained(d)) for d in days.values() if unexplained(d)}
+    if missing:
+        print(f"Still to write: {sum(missing.values())} explanations, on {len(missing)} days.")
     bad = {where for where, _ in failures}
     print(f"{len(days)} days, {len(exercises)} exercises, {len(bad)} with problems.")
     sys.exit(bool(failures))
