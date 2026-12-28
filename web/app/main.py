@@ -194,6 +194,13 @@ def celebrate(action):
         return {"gained": gained}
 
 
+def with_explanation(result):
+    """Explanations are Markdown, like lessons. The page expects HTML."""
+    if result.get("explain"):
+        result["explain"] = markdown.render(result["explain"])
+    return result
+
+
 @app.post("/api/day/{day}/read")
 def read_lesson(day: int):
     return celebrate(lambda: course.read_lesson(day))
@@ -218,7 +225,7 @@ def finish_day(day: int):
 
 @app.post("/api/exercise/{ex_id}/submit")
 def submit(ex_id: str, body: Answer):
-    return course.submit(ex_id, body.mode, body.answer)
+    return with_explanation(course.submit(ex_id, body.mode, body.answer))
 
 
 @app.post("/api/exercise/{ex_id}/run")
@@ -269,7 +276,7 @@ def buy_hint(ex_id: str):
 def solution(ex_id: str):
     with db.transaction():
         result = course.reveal(ex_id)
-    return {**result, **celebrate(lambda: None)}
+    return {**with_explanation(result), **celebrate(lambda: None)}
 
 
 @app.post("/api/shop/{item}")

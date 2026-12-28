@@ -127,6 +127,12 @@ export async function exercise(state, id, mode = "learn") {
       rawBlock(test.stderr));
   }
 
+  const explanation = (result) => result.explain
+    ? colourCode(h("div", { class: "lesson explain", html: result.explain })) : "";
+  const referenceSolution = (result) => result.solution
+    ? h("details", { open: true }, h("summary", {}, "Compare with the reference solution"),
+      colourCode(h("pre", { class: "given" }, h("code", { class: "cpp" }, result.solution)))) : "";
+
   let firstBad = -1;
   function showResult(result) {
     firstBad = result.tests.findIndex((t) => !t.ok);
@@ -135,7 +141,7 @@ export async function exercise(state, id, mode = "learn") {
     results.replaceChildren(
       h("div", { class: `verdict ${result.ok ? "good" : "bad"}` }, h("strong", {}, heading),
         result.ok ? h("button", { class: "main", onclick: next }, "Next") : null),
-      result.ok && result.explain ? h("p", {}, result.explain) : "",
+      ...(result.ok ? [referenceSolution(result), explanation(result)] : []),
       ...compilerReport(result.compile), ...result.tests.map(testReport));
     results.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
@@ -158,7 +164,7 @@ export async function exercise(state, id, mode = "learn") {
         state = await refresh();
         if (path === "solution") {
           await dialog("Solution", h("p", {}, now.status === "solved" || now.revealed ? "" : "This exercise comes back blank in 3 days. Read this slowly, then close it and try to retell it."),
-            colourCode(h("pre", { class: "given" }, h("code", { class: "cpp" }, result.solution))), h("p", {}, result.explain));
+            colourCode(h("pre", { class: "given" }, h("code", { class: "cpp" }, result.solution))), explanation(result));
           await celebrate(result.gained);
           if (!now.revealed && now.status !== "solved") {   // it just became a failed exercise
             if (mode === "review") location.hash = "#/today"; else show();
